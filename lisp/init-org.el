@@ -67,15 +67,16 @@
   :config (citar-embark-mode 1))
 
 ;; Access org-structure-templates with "<KEY"
-(require 'org-tempo)
-(add-to-list 'org-structure-template-alist
-             '("sp" . "src jupyter-python :session py"))
-(add-to-list 'org-structure-template-alist
-             '("sj" . "src jupyter-julia :session jl"))
-(add-to-list 'org-structure-template-alist
-             '("sjr" . "src jupyter-julia :session jl :exports results"))
-(add-to-list 'org-structure-template-alist
-             '("spr" . "src jupyter-python :session py :exports results"))
+(with-eval-after-load 'org
+  (require 'org-tempo)
+  (add-to-list 'org-structure-template-alist
+               '("sp" . "src jupyter-python :session py"))
+  (add-to-list 'org-structure-template-alist
+               '("sj" . "src jupyter-julia :session jl"))
+  (add-to-list 'org-structure-template-alist
+               '("sjr" . "src jupyter-julia :session jl :exports results"))
+  (add-to-list 'org-structure-template-alist
+               '("spr" . "src jupyter-python :session py :exports results")))
 
 ;; Enable markdown export of org files
 (require 'ox-md)
